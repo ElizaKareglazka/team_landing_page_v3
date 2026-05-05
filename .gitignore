@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs / temp
+*.log
+.tmp/
+
+# Loose source photo (already copied to assets/photos/efimov.jpg)
+/photo_2025-11-21_11-12-55.jpg
+
+# Private persona / research notes — not part of the public site
+/persona-*.md

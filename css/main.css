@@ -1,0 +1,342 @@
+/* ═══════════════════════════════════════════
+   main.css — Variables, Reset, Base Styles
+   ═══════════════════════════════════════════ */
+
+/* ─── CSS Variables (Dark — default) ─── */
+:root {
+  --bg: #1C1C1C;
+  --bg2: #2B2B2B;
+  --bg3: #2B2B2B;
+  --bg4: #363636;
+  --green: #95FF42;
+  --green-dim: rgba(149, 255, 66, 0.2);
+  --green-glow: rgba(149, 255, 66, 0.13);
+  --green-hover: #AEFF6B;
+  --text: #F0F0F0;
+  --text2: #B8B8B8;
+  --text3: #A0A0A0;
+  --border: #484848;
+  --border-subtle: #363636;
+  --text-on-brand: #1C1C1C;
+  --brand-tint: rgba(149, 255, 66, 0.08);
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Theme-switchable */
+  --header-bg: rgba(28, 28, 28, 0.85);
+  --nav-bg: rgba(28, 28, 28, 0.97);
+  --focus-ring: rgba(149, 255, 66, 0.5);
+  --gantt-done: rgba(149, 255, 66, 0.33);
+  --error: #F04438;
+  --error-text: #F97066;
+  /* Shadows — tinted with green accent for dark theme */
+  --shadow-xs: 0 1px 2px 0 rgba(8, 12, 4, 0.35);
+  --shadow-elevated: 0 16px 40px rgba(8, 12, 4, 0.5), 0 4px 12px rgba(149, 255, 66, 0.04);
+  --shadow-tooltip: 0 8px 32px rgba(8, 12, 4, 0.7), 0 2px 6px rgba(149, 255, 66, 0.06);
+  --selection-bg: var(--green-dim);
+  --selection-fg: var(--text);
+  --noise-opacity: 0.03;
+  /* Z-index scale */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-modal: 200;
+  --z-tooltip: 300;
+  --z-noise: 400;
+}
+
+/* ─── Light Theme (Design System v5.0 — Electric Lime / Stone) ─── */
+[data-theme="light"] {
+  --bg: #FFFFFF;
+  --bg2: #FAFAF9;
+  --bg3: #FAFAF9;
+  --bg4: #F5F5F4;
+  --green: #497D00;
+  --green-dim: rgba(94, 165, 0, 0.12);
+  --green-glow: rgba(94, 165, 0, 0.08);
+  --green-hover: #3C6300;
+  --text: #0C0A09;
+  --text2: #44403C;
+  --text3: #78716C;
+  --border: #E7E5E4;
+  --border-subtle: #E7E5E4;
+  --text-on-brand: #F7FEE7;
+  --brand-tint: #F7FEE7;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --nav-bg: rgba(255, 255, 255, 0.97);
+  --focus-ring: rgba(73, 125, 0, 0.5);
+  --gantt-done: rgba(149, 255, 66, 0.45);
+  --error: #B42318;
+  --error-text: #B42318;
+  /* Shadows — warm stone shadow tones, kept subtle for light surfaces */
+  --shadow-xs: 0 1px 2px 0 rgba(12, 10, 9, 0.05);
+  --shadow-elevated: 0 10px 30px rgba(12, 10, 9, 0.08), 0 2px 6px rgba(12, 10, 9, 0.04);
+  --shadow-tooltip: 0 8px 24px rgba(12, 10, 9, 0.12), 0 2px 6px rgba(12, 10, 9, 0.06);
+  --selection-bg: rgba(91, 181, 18, 0.18);
+  --selection-fg: var(--text);
+  --noise-opacity: 0.015;
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Skip-to-content link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  padding: 10px 16px;
+  background: var(--green);
+  color: var(--text-on-brand);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  z-index: calc(var(--z-tooltip) + 1);
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 12px;
+  opacity: 1;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+/* ─── Scroll Progress Bar ─── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--green-hover));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: calc(var(--z-tooltip) + 2);
+  pointer-events: none;
+  will-change: transform;
+  box-shadow: 0 0 12px var(--green-glow);
+}
+
+/* ─── Spotlight (cursor-aware radial highlight on cards) ─── */
+[data-spotlight] {
+  --mx: 50%;
+  --my: 50%;
+  --spot: 0;
+  position: relative;
+}
+[data-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx) var(--my), var(--green-glow) 0%, transparent 55%);
+  opacity: var(--spot);
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-spotlight] > * { position: relative; z-index: 1; }
+
+/* ─── Noise Overlay — breaks digital flatness ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-noise);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+/* ─── Base Elements ─── */
+a {
+  color: var(--green);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+a:hover { opacity: 0.8; }
+
+/* ─── Section Layout ─── */
+section {
+  padding: 112px 32px 56px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--green);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--green);
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+
+.section-desc {
+  color: var(--text2);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+/* ─── Focus Rings ─── */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* ─── Animations ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.32, 0.72, 0, 1), transform 0.9s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  section {
+    padding: 88px 16px 40px;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    box-shadow: 0 0 0 2px var(--focus-ring);
+  }
+}
+
+/* ─── App error state ─── */
+.app-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 40px 24px;
+  background: var(--bg);
+}
+.app-error-inner {
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.app-error-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.app-error-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 12px;
+  text-wrap: pretty;
+}
+
+/* ─── Page Loader ─── */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: calc(var(--z-tooltip) + 10);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.page-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.page-loader-ring {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: loaderSpin 0.75s linear infinite;
+}
+@keyframes loaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .page-loader-ring {
+    animation: none;
+    border-top-color: var(--green);
+  }
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>X5 Tech — Департамент ИИ-агентов и автоматизации</title>
+  <meta name="description" content="Команда X5 Tech разрабатывает внутренние продукты и ИИ-сервисы для экосистемы X5 — от идеи до продакшена.">
+  <meta name="theme-color" content="#1C1C1C" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="X5 Tech — Департамент ИИ-агентов и автоматизации">
+  <meta property="og:description" content="Внутренние продукты и ИИ-сервисы для экосистемы X5.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1C1C'/%3E%3Ctext x='50%25' y='54%25' font-family='system-ui,sans-serif' font-size='34' font-weight='700' fill='%2395FF42' text-anchor='middle' dominant-baseline='middle'%3EX5%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/roadmap.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader-ring"></div>
+  </div>
+
+  <a href="#hero" class="skip-link">Перейти к содержимому</a>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M6 13l6 6 6-6"/>
+      </symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="5" width="14" height="14" rx="2"/>
+        <rect x="9" y="9" width="6" height="6" rx="1"/>
+        <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+      </symbol>
+      <symbol id="i-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/>
+        <path d="M3 12l9 4.5 9-4.5"/>
+        <path d="M3 16.5l9 4.5 9-4.5"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>
+      </symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12h4l3-8 4 16 3-8h4"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo" id="logo">X5 <span>Tech</span></div>
+      <nav id="mainNav">
+        <a href="#about">О нас</a>
+        <a href="#team">Команда</a>
+        <a href="#projects">Проекты</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#process">Процесс</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="hero-blob hero-blob-1"></span>
+      <span class="hero-blob hero-blob-2"></span>
+      <div class="hero-grid-lines"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-main">
+        <div class="hero-status" id="heroStatus">
+          <span class="hero-status-dot"></span>
+          <span class="hero-status-text">live · 2026 Q2</span>
+        </div>
+        <div class="hero-tag" id="heroTag"></div>
+        <h1 class="hero-h1" id="heroHeadline"></h1>
+        <p class="hero-sub" id="heroSubtitle"></p>
+        <div class="hero-cta" id="heroCta"></div>
+      </div>
+      <aside class="hero-aside" id="heroAside">
+        <div class="hero-metrics" id="heroMetrics"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="reveal">
+      <div class="section-label">О команде</div>
+      <h2 class="section-title">Чем мы занимаемся</h2>
+      <p class="section-desc">Разрабатываем внутренние продукты и сервисы для экосистемы X5. От идеи до продакшена — полный цикл.</p>
+    </div>
+    <div class="about-grid" id="aboutGrid"></div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section id="stack">
+    <div class="reveal">
+      <div class="section-label">Технологии</div>
+      <h2 class="section-title">Наш стек</h2>
+    </div>
+    <div class="tech-scroll reveal">
+      <div class="tech-track" id="techTrack"></div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team">
+    <div class="reveal">
+      <div class="section-label">Участники</div>
+      <h2 class="section-title">Наша команда</h2>
+      <p class="section-desc">Нажмите на карточку, чтобы узнать подробнее о сотруднике.</p>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </section>
+
+  <!-- Team Member Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">
+        <svg width="16" height="16"><use href="#i-close"/></svg>
+      </button>
+      <div class="modal-header">
+        <div class="modal-photo" id="modalPhoto"></div>
+        <div>
+          <div class="modal-name" id="modalName"></div>
+          <div class="modal-role" id="modalRole"></div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">О сотруднике</div>
+        <p id="modalBio"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Навыки</div>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Контакты</div>
+        <div class="modal-contacts" id="modalContacts"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="reveal">
+      <div class="section-label">Портфолио</div>
+      <h2 class="section-title">Наши проекты</h2>
+      <p class="section-desc">Ключевые продукты, которые мы создали и поддерживаем.</p>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </section>
+
+  <!-- Project Modal -->
+  <div class="modal-overlay" id="projectModalOverlay">
+    <div class="modal project-modal" id="projectModal">
+      <button class="modal-close" id="projectModalClose" aria-label="Закрыть">
+        <svg width="16" height="16"><use href="#i-close"/></svg>
+      </button>
+      <div class="project-modal-cover" id="projectModalCover"></div>
+      <div class="project-modal-body">
+        <div class="project-tag" id="projectModalTag"></div>
+        <h3 class="project-modal-title" id="projectModalTitle"></h3>
+        <p class="project-modal-desc" id="projectModalDesc"></p>
+        <div class="modal-section">
+          <div class="modal-section-title">Задача</div>
+          <p id="projectModalTask"></p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Результат</div>
+          <p id="projectModalResult"></p>
+        </div>
+        <div id="projectModalSubprojects"></div>
+        <div class="modal-section">
+          <div class="modal-section-title">Стек</div>
+          <div class="modal-tags" id="projectModalStack"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roadmap -->
+  <section id="roadmap">
+    <div class="reveal">
+      <div class="section-label">Roadmap</div>
+      <h2 class="section-title">План работ</h2>
+      <p class="section-desc">Текущие и запланированные проекты команды.</p>
+    </div>
+    <div class="gantt reveal" id="ganttContainer"></div>
+    <div class="gantt-scroll-hint">
+      <svg width="12" height="12" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg>
+      <span>свайпните для прокрутки</span>
+      <svg width="12" height="12"><use href="#i-arrow-right"/></svg>
+    </div>
+    <div class="gantt-legend">
+      <div class="gantt-legend-item"><span class="gantt-legend-swatch in_progress"></span>В работе</div>
+      <div class="gantt-legend-item"><span class="gantt-legend-swatch done"></span>Завершён</div>
+      <div class="gantt-legend-item"><span class="gantt-legend-swatch planned"></span>Запланирован</div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="reveal">
+      <div class="section-label">Процесс</div>
+      <h2 class="section-title">Как мы работаем</h2>
+      <p class="section-desc">От первого обращения до готового продукта — 5 прозрачных шагов.</p>
+    </div>
+    <div class="process-timeline reveal" id="processTimeline"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="reveal">
+      <div class="section-label">Вопросы</div>
+      <h2 class="section-title">С чем к нам прийти</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner" id="footerContent"></div>
+  </footer>
+
+  <!-- Tooltip (for Gantt) -->
+  <div class="gantt-tooltip" id="ganttTooltip">
+    <div class="gantt-tooltip-name" id="tooltipName"></div>
+    <div class="gantt-tooltip-meta" id="tooltipMeta"></div>
+    <div class="gantt-tooltip-desc" id="tooltipDesc"></div>
+    <div class="gantt-tooltip-subprojects" id="tooltipSubprojects"></div>
+    <div class="gantt-tooltip-owner" id="tooltipOwner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/observers.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/roadmap.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
