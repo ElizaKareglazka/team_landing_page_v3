@@ -312,6 +312,9 @@ function showMetaForm() {
   const m = window.siteData.meta;
   const c = window.siteData.contacts;
   showFormModal('Редактирование — Hero', [
+    { key: 'showRoadmap', label: 'Roadmap на сайте', type: 'select', options: [
+      { value: 'false', label: 'Скрыть' }, { value: 'true', label: 'Показать' }
+    ] },
     { key: 'tagline', label: 'Тег-метка', placeholder: 'Команда разработки' },
     { key: 'headline', label: 'Заголовок (HTML)', placeholder: 'Заголовок с <em>акцентом</em>' },
     { key: 'subtitle', label: 'Подзаголовок', type: 'textarea' },
@@ -324,6 +327,7 @@ function showMetaForm() {
     { key: 'email', label: 'Email' },
     { key: 'telegram', label: 'Telegram (ссылка)' },
   ], {
+    showRoadmap: String(m.showRoadmap === true),
     tagline: m.tagline,
     headline: m.headline,
     subtitle: m.subtitle,
@@ -333,6 +337,7 @@ function showMetaForm() {
     email: c.email,
     telegram: c.telegram,
   }, (r) => {
+    m.showRoadmap = r.showRoadmap === 'true';
     m.tagline = r.tagline;
     m.headline = r.headline;
     m.subtitle = r.subtitle;

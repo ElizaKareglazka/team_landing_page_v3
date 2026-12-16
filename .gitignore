@@ -15,3 +15,20 @@
 
 # Private persona / research notes — not part of the public site
 /persona-*.md
+
+# Local configuration and separate service checkouts
+*.env
+.env.*
+.envrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.db
+*.sqlite*
+.state/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+/ai-agent/

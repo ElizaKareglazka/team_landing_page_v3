@@ -1,8 +1,8 @@
 # X5 Tech — Команда ИИ-агентов и автоматизации
 
-Статический лендинг команды: о направлениях, составе, проектах, roadmap и процессе работы.
+Ветка с формой для предложений и переключателем видимости roadmap. В ней находятся только клиентские файлы сайта.
 
-**Live:** https://elizakareglazka.github.io/team_landing_page_v3/
+[Опубликованный сайт](https://elizakareglazka.github.io/team_landing_page_v3/) использует ветку `main`.
 
 ## Стек
 
@@ -10,8 +10,8 @@
 
 ```
 index.html
-css/   — main, components, sections, roadmap, admin
-js/    — app, render, roadmap, modal, observers, effects, utils, icons, admin
+css/   — main, components, sections, roadmap, admin, idea
+js/    — app, render, roadmap, modal, observers, effects, utils, icons, admin, idea
 data.json
 assets/photos/    — фотографии команды
 assets/projects/  — обложки проектов
@@ -19,12 +19,13 @@ assets/projects/  — обложки проектов
 
 ## Локальный запуск
 
-`data.json` грузится через `fetch`, поэтому нужен HTTP-сервер:
+Для формы нужен отдельный сервис заявок. Склонируйте эту ветку и сервис в соседние папки. Запустите сервер по инструкции из репозитория сервиса и откройте [локальный сайт](http://127.0.0.1:8000/). Форма обращается к `/api/ideas` на том же домене. Адреса сервисов и ключи доступа в браузерный код добавлять не нужно.
 
-```bash
-python3 -m http.server 8000
-# открыть http://localhost:8000/
-```
+Для просмотра статических разделов без формы можно выполнить `python3 -m http.server 8000 --bind 127.0.0.1` из корня сайта. В этом режиме обработка заявок недоступна.
+
+## Roadmap
+
+Раздел и ссылка в меню скрыты через `meta.showRoadmap` в `data.json`. Для возврата задайте `true` или выберите **Редактировать → Roadmap на сайте → Показать** в первом блоке админки. Экспортируйте обновлённый `data.json` для сохранения. Сам план остаётся в публичном JSON. Переключатель управляет только отображением.
 
 ## Лицензия
 

@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/roadmap.css">
   <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/idea.css">
 </head>
 <body>
 
@@ -77,9 +78,10 @@
         <a href="#about">О нас</a>
         <a href="#team">Команда</a>
         <a href="#projects">Проекты</a>
-        <a href="#roadmap">Roadmap</a>
+        <a href="#roadmap" hidden>Roadmap</a>
         <a href="#process">Процесс</a>
         <a href="#faq">FAQ</a>
+        <a href="#idea" aria-haspopup="dialog">Предложить идею</a>
       </nav>
       <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
         <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -217,7 +219,7 @@
   </div>
 
   <!-- Roadmap -->
-  <section id="roadmap">
+  <section id="roadmap" hidden>
     <div class="reveal">
       <div class="section-label">Roadmap</div>
       <h2 class="section-title">План работ</h2>
@@ -269,6 +271,80 @@
     <div class="gantt-tooltip-owner" id="tooltipOwner"></div>
   </div>
 
+  <!-- Development request -->
+  <dialog class="idea" id="ideaDialog" aria-labelledby="ideaTitle">
+    <button class="idea-close" id="ideaClose" type="button" aria-label="Закрыть форму">
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <ol class="idea-steps" id="ideaSteps" aria-label="Этапы заявки">
+      <li aria-current="step">Идея</li>
+      <li>Проверка ИИ</li>
+      <li>Подтверждение</li>
+    </ol>
+    <h2 id="ideaTitle" tabindex="-1">Предложить идею</h2>
+    <p class="idea-info" id="ideaInfo"></p>
+    <p id="ideaMode" hidden></p>
+    <form id="ideaForm" hidden>
+      <label class="idea-field" for="ideaText">Что хотите изменить?</label>
+      <textarea id="ideaText" required maxlength="6000" rows="4"
+        placeholder="Например, мы вручную сверяем два отчёта. Хотим автоматически находить расхождения."></textarea>
+      <label class="idea-field" for="ideaContact">Как с вами связаться? <span>Необязательно</span></label>
+      <input id="ideaContact" maxlength="200" placeholder="Рабочая почта или ник в мессенджере">
+      <input type="file" id="ideaFiles" multiple hidden>
+      <button id="ideaDrop" type="button" aria-describedby="ideaLimit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11.5 11 20.4a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.4-8.4"/>
+        </svg>
+        <span><strong>Прикрепить файлы</strong><small id="ideaLimit"></small></span>
+      </button>
+      <ul class="idea-files" id="ideaFileList"></ul>
+      <div class="idea-actions">
+        <button class="btn-primary" type="submit">
+          <span id="ideaStartLabel">Проверить идею с ИИ</span>
+          <span class="btn-icon-wrap"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </button>
+      </div>
+    </form>
+    <div id="ideaThread" hidden>
+      <details class="idea-history" id="ideaHistory">
+        <summary>Идея и ответы</summary>
+        <div id="ideaMessages"></div>
+      </details>
+      <form id="ideaReply" hidden>
+        <label id="ideaQuestion" for="ideaAnswer"></label>
+        <textarea id="ideaAnswer" required maxlength="4000" rows="4" placeholder="Ваш ответ"></textarea>
+        <div class="idea-actions">
+          <button class="btn-primary" type="submit">
+            Ответить
+            <span class="btn-icon-wrap"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </button>
+        </div>
+      </form>
+      <form id="ideaDraft" hidden>
+        <label class="idea-field" for="ideaDraftSummary">Название задачи</label>
+        <textarea id="ideaDraftSummary" required maxlength="500" rows="1" autocomplete="off"></textarea>
+        <label class="idea-field" for="ideaDraftDescription">Описание задачи</label>
+        <textarea id="ideaDraftDescription" required maxlength="30000" rows="9"></textarea>
+      </form>
+      <div id="ideaResult" hidden>
+        <h3 id="ideaSummary"></h3>
+        <p id="ideaDescription"></p>
+      </div>
+      <p class="idea-info" id="ideaAttachments"></p>
+    </div>
+    <p id="ideaStatus" role="status"></p>
+    <p id="ideaError" role="alert"></p>
+    <div class="idea-actions" id="ideaRecovery" hidden>
+      <button id="ideaReset" class="btn-ghost" type="button">Новая идея</button>
+      <button id="ideaRetry" class="btn-primary" type="button">Повторить</button>
+      <button id="ideaConfirm" class="btn-primary" type="button" hidden>
+        <span id="ideaConfirmLabel">Подтвердить и отправить</span>
+        <span class="btn-icon-wrap"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+      </button>
+    </div>
+  </dialog>
+
   <!-- Scripts -->
   <script src="js/utils.js"></script>
   <script src="js/icons.js"></script>
@@ -278,6 +354,7 @@
   <script src="js/render.js"></script>
   <script src="js/roadmap.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/idea.js"></script>
   <script src="js/app.js"></script>
 
 </body>

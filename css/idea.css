@@ -1,0 +1,178 @@
+/* Development request — shares the landing page's themes and buttons. */
+#mainNav a[href="#idea"] { color: var(--green); white-space: nowrap; }
+.idea-contact { color: var(--text2); font-size: 14px; padding: 10px 4px; }
+.idea-contact:hover { color: var(--green); }
+body:has(.idea[open]) { overflow: hidden; }
+
+.idea {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(568px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  padding: 32px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-elevated);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.idea::backdrop { background: rgba(8, 10, 7, .68); backdrop-filter: blur(7px); }
+.idea [hidden] { display: none; }
+.idea button { cursor: pointer; }
+.idea [inert] { opacity: .58; }
+.idea-close, .idea-files button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text2);
+  background: var(--bg2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.idea-close { position: absolute; right: 22px; top: 22px; }
+.idea-close:hover, .idea-files button:hover { color: var(--text); background: var(--bg4); }
+/* Keep the final approval step visible even when the idea needs no clarifications. */
+.idea-steps {
+  display: flex;
+  list-style: none;
+  gap: 8px;
+  margin-right: 48px;
+  counter-reset: step;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 500;
+}
+.idea-steps li { display: flex; align-items: center; gap: 7px; counter-increment: step; }
+.idea-steps li:not(:last-child) { flex: 1 0 auto; }
+.idea-steps li:not(:last-child)::after {
+  content: '';
+  height: 1px;
+  background: var(--border);
+  flex: 1;
+}
+.idea-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  font: 500 11px var(--mono);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.idea-steps [aria-current] { color: var(--green); }
+.idea-steps [aria-current]::before { color: var(--text-on-brand); background: var(--green); border-color: var(--green); }
+.idea-steps .passed::before { content: '✓'; color: var(--green); border-color: var(--green); }
+#ideaMode { margin-top: 10px; font-size: 13px; color: var(--text2); }
+#ideaMode::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 7px 2px 0; background: var(--green); border-radius: 50%; }
+#ideaDraftSummary {
+  field-sizing: content;
+  min-height: calc(1.5em + 26px);
+  resize: none;
+  overflow-wrap: anywhere;
+}
+#ideaDraftDescription {
+  field-sizing: content;
+  min-height: 186px;
+  max-height: 60dvh;
+}
+.idea:has(#ideaDraft:not([hidden])) { width: min(660px, calc(100% - 32px)); }
+.idea:has(#ideaDraft:not([hidden])) #ideaReset { border-color: transparent; padding-inline: 8px; }
+.idea h2 { font-size: clamp(25px, 5vw, 32px); line-height: 1.15; letter-spacing: -.8px; margin: 18px 0 10px; }
+.idea h2:focus { outline: none; }
+.idea-info, .idea-history { color: var(--text2); font-size: 14px; }
+.idea-field, #ideaQuestion {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-weight: 600;
+  margin: 20px 0 8px;
+}
+.idea-field span { font-weight: 400; font-size: 12px; color: var(--text2); }
+.idea textarea, .idea input:not([type="file"]) {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg2);
+  color: var(--text);
+  font: 400 15px/1.5 var(--sans);
+  resize: vertical;
+}
+.idea textarea { min-height: 96px; }
+.idea textarea::placeholder, .idea input::placeholder { color: var(--text3); opacity: 1; }
+.idea textarea:focus, .idea input:focus { border-color: var(--green); outline: none; }
+#ideaDrop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 18px;
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text);
+  font: 14px/1.45 var(--sans);
+}
+#ideaDrop:hover, #ideaDrop.dragging { border-color: var(--green); background: var(--brand-tint); }
+#ideaDrop svg { color: var(--green); }
+#ideaDrop strong { font-weight: 600; }
+#ideaLimit { display: block; color: var(--text2); font-size: 12px; margin-top: 2px; }
+.idea-files li { display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 14px; margin-top: 8px; }
+.idea-files button { width: 30px; height: 30px; }
+.idea-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; justify-content: flex-end; }
+#ideaRetry { padding: 12px 20px; }
+.idea-history { padding: 14px 0; margin-top: 18px; border-block: 1px solid var(--border-subtle); }
+.idea-history summary { cursor: pointer; color: var(--text); }
+.idea-history strong { display: block; margin: 14px 0 4px; }
+.idea-history p, #ideaDescription { white-space: pre-wrap; }
+#ideaQuestion { font-size: 18px; line-height: 1.4; margin-bottom: 14px; }
+#ideaResult { margin-top: 22px; padding: 18px; background: var(--bg2); border-radius: 16px; }
+#ideaDescription { margin-top: 10px; color: var(--text2); }
+#ideaAttachments:not(:empty), #ideaStatus:not(:empty), #ideaError:not(:empty) { margin-top: 16px; font-size: 14px; }
+#ideaError { color: var(--error-text); }
+#ideaStatus { color: var(--green); }
+.idea:has(#ideaReply:not([hidden])) #ideaRecovery { margin-top: 10px; }
+.idea:has(#ideaReply:not([hidden])) #ideaReset { border: none; padding: 6px 12px; font-weight: 400; }
+
+@media (min-width: 769px) and (max-width: 920px) {
+  #mainNav { gap: 14px; }
+  #mainNav a { letter-spacing: 0; }
+  .header-inner { gap: 16px; padding: 0 14px; }
+}
+@media (max-width: 768px) {
+  #mainNav { left: 50%; right: auto; width: min(300px, calc(100vw - 32px)); translate: -50% 0; }
+}
+@media (max-width: 520px) {
+  .idea-steps { margin-right: 41px; gap: 4px; font-size: 12px; }
+  .idea-steps li { gap: 4px; }
+  .idea-steps li::before { height: 18px; width: 18px; font-size: 10px; }
+  .idea:has(#ideaDraft:not([hidden])) #ideaRecovery { flex-direction: column-reverse; gap: 4px; margin-top: 16px; }
+  .idea:has(#ideaDraft:not([hidden])) .idea-history { padding-block: 9px; margin-top: 12px; }
+  #ideaDraft .idea-field { margin: 12px 0 6px; }
+  #ideaDraft textarea { line-height: 1.4; padding-block: 10px; }
+  #ideaDraftDescription { max-height: 45dvh; }
+  #ideaDraftSummary { min-height: calc(1.4em + 22px); }
+  .idea, .idea:has(#ideaDraft:not([hidden])) { width: calc(100% - 16px); max-height: calc(100dvh - 16px); padding: 24px 18px; border-radius: 20px; }
+  .idea-close { right: 12px; top: 14px; }
+  .idea textarea, .idea input:not([type="file"]) { font-size: 16px; }
+  .idea .btn-primary, .idea .btn-ghost { width: 100%; justify-content: center; }
+}
+@media (max-width: 400px) {
+  .idea-steps li::before { display: none; }
+  .idea-steps li { font-size: 11px; }
+  .idea-steps [aria-current] { font-weight: 700; }
+}

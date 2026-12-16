@@ -11,7 +11,10 @@ function renderSite(data) {
   renderTechStack(data.techStack);
   renderTeam(data.team);
   renderProjects(data.projects);
-  renderRoadmap(data.roadmap, data.roadmapTeams);
+  const showRoadmap = data.meta.showRoadmap === true;
+  document.getElementById('roadmap').hidden = !showRoadmap;
+  document.querySelector('#mainNav a[href="#roadmap"]').hidden = !showRoadmap;
+  if (showRoadmap) renderRoadmap(data.roadmap, data.roadmapTeams);
   renderProcess(data.process);
   renderFaq(data.faq);
   renderFooter(data.contacts);
@@ -34,11 +37,12 @@ function renderHero(meta, contacts) {
     .join('');
 
   document.getElementById('heroCta').innerHTML = `
-    <a href="${escapeUrl('mailto:' + contacts.email)}" class="btn-primary" data-magnetic>
-      <span>Связаться с нами</span>
+    <a href="#idea" aria-haspopup="dialog" class="btn-primary" data-magnetic>
+      <span>Предложить идею</span>
       <span class="btn-icon-wrap">${icon('arrow-right', 14)}</span>
     </a>
     <a href="#projects" class="btn-ghost">Смотреть проекты</a>
+    <a href="${escapeUrl('mailto:' + contacts.email)}" class="idea-contact">Связаться с нами</a>
   `;
 }
 
