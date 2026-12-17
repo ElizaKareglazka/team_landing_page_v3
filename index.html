@@ -283,13 +283,12 @@
     </ol>
     <h2 id="ideaTitle" tabindex="-1">Предложить идею</h2>
     <p class="idea-info" id="ideaInfo"></p>
-    <p id="ideaMode" hidden></p>
+    <p id="ideaWarning" role="alert"></p>
     <form id="ideaForm" hidden>
       <label class="idea-field" for="ideaText">Что хотите изменить?</label>
-      <textarea id="ideaText" required maxlength="6000" rows="4"
-        placeholder="Например, мы вручную сверяем два отчёта. Хотим автоматически находить расхождения."></textarea>
+      <textarea id="ideaText" required maxlength="6000" rows="4"></textarea>
       <label class="idea-field" for="ideaContact">Как с вами связаться? <span>Необязательно</span></label>
-      <input id="ideaContact" maxlength="200" placeholder="Рабочая почта или ник в мессенджере">
+      <input id="ideaContact" maxlength="200">
       <input type="file" id="ideaFiles" multiple hidden>
       <button id="ideaDrop" type="button" aria-describedby="ideaLimit">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -301,25 +300,19 @@
       <ul class="idea-files" id="ideaFileList"></ul>
       <div class="idea-actions">
         <button class="btn-primary" type="submit">
-          <span id="ideaStartLabel">Проверить идею с ИИ</span>
+          Проверить идею с ИИ
           <span class="btn-icon-wrap"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
         </button>
       </div>
     </form>
     <div id="ideaThread" hidden>
       <details class="idea-history" id="ideaHistory">
-        <summary>Идея и ответы</summary>
-        <div id="ideaMessages"></div>
+        <summary id="ideaHistoryLabel">История диалога</summary>
+        <div id="ideaMessages" role="log" aria-label="История диалога" tabindex="0"></div>
       </details>
       <form id="ideaReply" hidden>
-        <label id="ideaQuestion" for="ideaAnswer"></label>
-        <textarea id="ideaAnswer" required maxlength="4000" rows="4" placeholder="Ваш ответ"></textarea>
-        <div class="idea-actions">
-          <button class="btn-primary" type="submit">
-            Ответить
-            <span class="btn-icon-wrap"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-          </button>
-        </div>
+        <label class="idea-field" for="ideaAnswer">Ваш ответ</label>
+        <textarea id="ideaAnswer" required maxlength="4000" rows="2" aria-describedby="ideaQuestion"></textarea>
       </form>
       <form id="ideaDraft" hidden>
         <label class="idea-field" for="ideaDraftSummary">Название задачи</label>
@@ -336,8 +329,12 @@
     <p id="ideaStatus" role="status"></p>
     <p id="ideaError" role="alert"></p>
     <div class="idea-actions" id="ideaRecovery" hidden>
-      <button id="ideaReset" class="btn-ghost" type="button">Новая идея</button>
+      <button id="ideaSend" class="btn-primary" type="submit" form="ideaReply" hidden>
+        Ответить
+        <span class="btn-icon-wrap"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+      </button>
       <button id="ideaRetry" class="btn-primary" type="button">Повторить</button>
+      <button id="ideaReset" class="btn-ghost" type="button">Новая идея</button>
       <button id="ideaConfirm" class="btn-primary" type="button" hidden>
         <span id="ideaConfirmLabel">Подтвердить и отправить</span>
         <span class="btn-icon-wrap"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
